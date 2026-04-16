@@ -1,5 +1,6 @@
 using System.Windows.Controls;
 using Farplane.FFX.Data;
+using Farplane.FFX.Values;
 using MahApps.Metro.Controls;
 
 namespace Farplane.FFX.EditorPanels.Aeons;
@@ -28,13 +29,18 @@ public partial class AeonsPanel : UserControl
 
     public static void UpdateTabs() => UpdateTabsEvent?.Invoke();
 
+    static readonly string[] DefaultAeonNames =
+        ["Valefor", "Ifrit", "Ixion", "Shiva", "Bahamut", "Anima", "Yojimbo", "Cindy", "Sandy", "Mindy"];
+
     public void Refresh()
     {
-        // Refresh names
         for (var i = 0; i < 10; i++)
         {
             var aeonTab = (TabItem)this.TabAeon.Items[i];
-            aeonTab.Header = AeonName.GetName(i + 8);
+            var name = AeonName.GetName(i + 8);
+            if (string.IsNullOrEmpty(name) || name.TrimEnd('?').Length == 0)
+                name = DefaultAeonNames[i];
+            aeonTab.Header = name;
         }
         this._aeonStats.Refresh(this._currentAeon);
         this._aeonAbilities.Refresh(this._currentAeon);
