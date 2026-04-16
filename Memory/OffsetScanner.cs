@@ -162,21 +162,31 @@ public static class OffsetScanner
 
     static readonly Dictionary<GameOffset, int> _offsets = [];
 
+    static readonly HashSet<GameOffset> _failedOffsets = [];
+
     public static int GetOffset(GameOffset type)
     {
+        if (_failedOffsets.Contains(type))
+        {
+            return 0;
+        }
+
         if (!_offsets.TryGetValue(type, out var foundOffset))
         {
             var searchSuccess = FindOffset(type);
             if (!searchSuccess)
             {
-                // Offset search failed! Abort! Abort!
+                _failedOffsets.Add(type);
+                Console.WriteLine($"[OffsetScanner] Failed to locate offset: {type}");
                 MessageBox.Show(
-                    $"A critical error occurred while scanning for offsets:\n\nUnable to locate offset:\n{type}\n\nThe application will now exit.",
-                    "Critical error",
+                    $"Unable to locate offset: {type}\n\n"
+                        + "This feature may not work with the current game version. "
+                        + "Other features will continue to work normally.",
+                    "Offset not found",
                     MessageBoxButton.OK,
-                    MessageBoxImage.Error
+                    MessageBoxImage.Warning
                 );
-                Environment.Exit(0);
+                return 0;
             }
             foundOffset = _offsets[type];
         }
@@ -184,9 +194,25 @@ public static class OffsetScanner
         return foundOffset;
     }
 
+    public static bool IsOffsetAvailable(GameOffset type)
+    {
+        if (_failedOffsets.Contains(type))
+        {
+            return false;
+        }
+
+        if (_offsets.ContainsKey(type))
+        {
+            return true;
+        }
+
+        return FindOffset(type);
+    }
+
     public static void Reset()
     {
         _offsets.Clear();
+        _failedOffsets.Clear();
         _sigScan.ResetRegion();
     }
 
