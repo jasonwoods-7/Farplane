@@ -17,6 +17,16 @@
             </Grid.ColumnDefinitions>
             <StackPanel Grid.Column="0">
                 <DockPanel Margin="2,2,2,6">
+                    <TextBlock Margin="5" Text="Obtained" />
+                    <Button
+                        Name="ButtonObtained"
+                        Width="90"
+                        HorizontalAlignment="Right"
+                        Click="ButtonObtained_Click"
+                        Content="NOT OBTAINED"
+                    />
+                </DockPanel>
+                <DockPanel Margin="2,2,2,6">
                     <TextBlock Margin="5" Text="Name" />
                     <TextBox
                         Name="TextAeonName"
