@@ -1,4 +1,6 @@
 using System;
+using System.Diagnostics;
+using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 using Farplane.Common.Controls;
@@ -60,6 +62,67 @@ public partial class MainWindow : MetroWindow
 
         this.Flyouts = new FlyoutsControl();
         this.Flyouts.Items.Add(this._configFlyout);
+
+        // Auto-detect running game on startup
+        this.Loaded += (s, e) => TryAutoAttach();
+    }
+
+    void TryAutoAttach()
+    {
+        // Check for FFX first, then FFX-2
+        var ffxProcess = Process.GetProcesses()
+            .FirstOrDefault(p =>
+                string.Equals(p.ProcessName, "FFX", StringComparison.OrdinalIgnoreCase)
+            );
+
+        if (ffxProcess != null)
+        {
+            try
+            {
+                if (GameMemory.Attach(ffxProcess))
+                {
+                    LegacyMemoryReader.Attach(ffxProcess);
+                    this.Hide();
+                    var editor = new FFXEditor();
+                    editor.ShowDialog();
+                    GameMemory.Detach();
+                    if (Settings.Default.CloseWithGame)
+                    {
+                        Environment.Exit(0);
+                    }
+                    this.Show();
+                    return;
+                }
+            }
+            catch { }
+        }
+
+        var ffx2Process = Process.GetProcesses()
+            .FirstOrDefault(p =>
+                string.Equals(p.ProcessName, "FFX-2", StringComparison.OrdinalIgnoreCase)
+            );
+
+        if (ffx2Process != null)
+        {
+            try
+            {
+                if (GameMemory.Attach(ffx2Process))
+                {
+                    LegacyMemoryReader.Attach(ffx2Process);
+                    this.Hide();
+                    var editor = new FFX2Editor();
+                    editor.ShowDialog();
+                    GameMemory.Detach();
+                    if (Settings.Default.CloseWithGame)
+                    {
+                        Environment.Exit(0);
+                    }
+                    this.Show();
+                    return;
+                }
+            }
+            catch { }
+        }
     }
 
     void FFX2_Click(object sender, RoutedEventArgs e)
