@@ -30,7 +30,18 @@ public partial class AeonsPanel : UserControl
     public static void UpdateTabs() => UpdateTabsEvent?.Invoke();
 
     static readonly string[] DefaultAeonNames =
-        ["Valefor", "Ifrit", "Ixion", "Shiva", "Bahamut", "Anima", "Yojimbo", "Cindy", "Sandy", "Mindy"];
+    [
+        "Valefor",
+        "Ifrit",
+        "Ixion",
+        "Shiva",
+        "Bahamut",
+        "Anima",
+        "Yojimbo",
+        "Cindy",
+        "Sandy",
+        "Mindy",
+    ];
 
     public void Refresh()
     {

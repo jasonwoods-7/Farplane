@@ -17,8 +17,7 @@
             <StackPanel Grid.Column="0">
                 <TextBlock Margin="5" TextAlignment="Center" TextWrapping="Wrap">
                     Open the Sphere Grid in game and move the cursor to a node, then press the button below. Changes may not appear until you reload the Sphere Grid.
-                </TextBlock
-                >
+                </TextBlock>
                 <Button
                     Margin="5,5,5,0"
                     Click="ButtonSelectNode_Click"

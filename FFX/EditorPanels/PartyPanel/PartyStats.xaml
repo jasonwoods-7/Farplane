@@ -10,9 +10,9 @@
 >
     <GroupBox Header="Stats">
         <StackPanel>
-            <TextBlock Margin="0,0,0,5" HorizontalAlignment="Center"
-                >Open the items menu to recalculate current stats</TextBlock
-            >
+            <TextBlock Margin="0,0,0,5" HorizontalAlignment="Center">
+                Open the items menu to recalculate current stats
+            </TextBlock>
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition />

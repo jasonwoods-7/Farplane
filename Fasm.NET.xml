@@ -26,12 +26,10 @@ Inserts the text representation of the specified array of objects, followed by t
     <member name="M:Binarysharp.Assemblers.Fasm.FasmNet.Clear">
       <summary>
 Removes all characters from the current <see cref="N:Binarysharp.Assemblers.Fasm" /> instance.
-</summary
-      >
+</summary>
       <summary>
 Removes all characters from the current <see cref="N:Binarysharp.Assemblers.Fasm" /> instance.
-</summary
-      >
+</summary>
     </member>
     <member name="M:Binarysharp.Assemblers.Fasm.FasmNet.Assemble(System.ValueType!System.IntPtr!System.Runtime.CompilerServices.IsBoxed)">
       <summary>
@@ -66,27 +64,23 @@ Adds the text representation of the specified array of objects, followed by the 
     <member name="M:Binarysharp.Assemblers.Fasm.FasmNet.#ctor(System.Int32,System.Int32)">
       <summary>
 Initializes a new instance of the <see cref="N:Binarysharp.Assemblers.Fasm" /> class.
-</summary
-      >
+</summary>
       <param name="memorySize">The memory size allocated for the buffer.</param>
       <param name="passLimit">The maximum number of pass to perform.</param>
       <summary>
 Initializes a new instance of the <see cref="N:Binarysharp.Assemblers.Fasm" /> class.
-</summary
-      >
+</summary>
       <param name="memorySize">The memory size allocated for the buffer.</param>
       <param name="passLimit">The maximum number of pass to perform.</param>
     </member>
     <member name="M:Binarysharp.Assemblers.Fasm.FasmNet.#ctor">
       <summary>
 Initializes a new instance of the <see cref="N:Binarysharp.Assemblers.Fasm" /> class.
-</summary
-      >
+</summary>
       <remarks>The default memory size used is 4096 bytes and the maximum number of pass is 100.</remarks>
       <summary>
 Initializes a new instance of the <see cref="N:Binarysharp.Assemblers.Fasm" /> class.
-</summary
-      >
+</summary>
       <remarks>The default memory size used is 4096 bytes and the maximum number of pass is 100.</remarks>
     </member>
     <member name="M:Binarysharp.Assemblers.Fasm.FasmNet.AssembleFiles(System.Collections.Generic.IEnumerable`1{System.String},System.Int32,System.Int32)">
@@ -270,16 +264,14 @@ The native function to get the version of FASM compiler embedded in Fasm.obj.
     <member name="M:Binarysharp.Assemblers.Fasm.FasmAssemblerException.#ctor(Binarysharp.Assemblers.Fasm.FasmErrors,System.Int32,System.Int32,System.String)">
       <summary>
 Initializes a new instance of the <see cref="T:Binarysharp.Assemblers.Fasm.FasmAssemblerException" /> class.
-</summary
-      >
+</summary>
       <param name="errorCode">The error code.</param>
       <param name="errorLine">The line where is the error.</param>
       <param name="errorOffset">The offset within the file where the line starts.</param>
       <param name="mnemonics">The assembled mnemonics when the error occurred.</param>
       <summary>
 Initializes a new instance of the <see cref="T:Binarysharp.Assemblers.Fasm.FasmAssemblerException" /> class.
-</summary
-      >
+</summary>
       <param name="errorCode">The error code.</param>
       <param name="errorLine">The line where is the error.</param>
       <param name="errorOffset">The offset within the file where the line starts.</param>

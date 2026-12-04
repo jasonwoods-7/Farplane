@@ -62,8 +62,7 @@
                     Winner
                     <LineBreak />
                     Round 1
-                </TextBlock
-                >
+                </TextBlock>
                 <TextBlock
                     Margin="290,0,0,0"
                     HorizontalAlignment="Left"
@@ -73,8 +72,7 @@
                     Winner
                     <LineBreak />
                     Round 2
-                </TextBlock
-                >
+                </TextBlock>
                 <TextBlock
                     Margin="420,0,0,0"
                     HorizontalAlignment="Left"
@@ -84,8 +82,7 @@
                     Winner
                     <LineBreak />
                     Round 3
-                </TextBlock
-                >
+                </TextBlock>
                 <ComboBox
                     x:Name="ComboTeam0"
                     Width="125"
@@ -207,8 +204,7 @@
                     FontSize="16"
                 >
                     Consolation Match
-                </TextBlock
-                >
+                </TextBlock>
                 <TextBlock
                     Margin="15,0,0,0"
                     HorizontalAlignment="Left"
@@ -216,8 +212,7 @@
                     FontSize="16"
                 >
                     Match Order
-                </TextBlock
-                >
+                </TextBlock>
             </Grid>
         </GroupBox>
     </Grid>

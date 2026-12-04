@@ -70,7 +70,8 @@ public partial class MainWindow : MetroWindow
     void TryAutoAttach()
     {
         // Check for FFX first, then FFX-2
-        var ffxProcess = Process.GetProcesses()
+        var ffxProcess = Process
+            .GetProcesses()
             .FirstOrDefault(p =>
                 string.Equals(p.ProcessName, "FFX", StringComparison.OrdinalIgnoreCase)
             );
@@ -97,7 +98,8 @@ public partial class MainWindow : MetroWindow
             catch { }
         }
 
-        var ffx2Process = Process.GetProcesses()
+        var ffx2Process = Process
+            .GetProcesses()
             .FirstOrDefault(p =>
                 string.Equals(p.ProcessName, "FFX-2", StringComparison.OrdinalIgnoreCase)
             );

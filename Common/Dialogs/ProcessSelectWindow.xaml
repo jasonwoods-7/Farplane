@@ -26,14 +26,10 @@
         </Grid.RowDefinitions>
         <DockPanel>
             <DockPanel>
-                <Button Name="ButtonRefresh" Margin="2" Click="Refresh_Click">
-                    REFRESH
-                </Button
-                >
+                <Button Name="ButtonRefresh" Margin="2" Click="Refresh_Click">REFRESH</Button>
                 <ToggleButton Name="ButtonShowAll" Margin="2" Click="ShowAll_Click">
                     SHOW ALL
-                </ToggleButton
-                >
+                </ToggleButton>
             </DockPanel>
             <DockPanel HorizontalAlignment="Right">
                 <Button
@@ -44,8 +40,7 @@
                     ToolTip="Opens Farplane in File Mode, for editing game files"
                 >
                     FILE MODE
-                </Button
-                >
+                </Button>
                 <Button
                     Name="ButtonSelectProcess"
                     Margin="2"
@@ -53,8 +48,7 @@
                     Click="SelectProcess_Click"
                 >
                     SELECT PROCESS
-                </Button
-                >
+                </Button>
             </DockPanel>
         </DockPanel>
         <ListView Name="ProcessList" Grid.Row="1" MouseDoubleClick="SelectProcess_Click">

@@ -54,8 +54,7 @@
                         VerticalAlignment="Center"
                     >
                         VS
-                    </TextBlock
-                    >
+                    </TextBlock>
                     <ComboBox
                         Name="LeagueTeam1"
                         Grid.Row="0"
@@ -77,8 +76,7 @@
                         VerticalAlignment="Center"
                     >
                         VS
-                    </TextBlock
-                    >
+                    </TextBlock>
                     <ComboBox
                         Name="LeagueTeam3"
                         Grid.Row="1"
@@ -100,8 +98,7 @@
                         VerticalAlignment="Center"
                     >
                         VS
-                    </TextBlock
-                    >
+                    </TextBlock>
                     <ComboBox
                         Name="LeagueTeam5"
                         Grid.Row="2"

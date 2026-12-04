@@ -18,8 +18,7 @@
                     </Grid.RowDefinitions>
                     <TextBlock Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
                         Entering or exiting the items menu to refresh your items in game
-                    </TextBlock
-                    >
+                    </TextBlock>
                     <ContentControl Name="TabItems" Grid.Row="1" />
                 </Grid>
             </TabItem>
@@ -32,13 +31,12 @@
                     </Grid.RowDefinitions>
                     <TextBlock Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
                         Exit the items menu to update the Key Items in game
-                    </TextBlock
-                    >
+                    </TextBlock>
                     <ContentControl Name="ContentKeyItems" Grid.Row="1" />
                     <StackPanel Grid.Row="2" Margin="0">
-                        <TextBlock Margin="2" FontSize="14"
-                            >Activated Al Bhed Primers (must be enabled to translate text)</TextBlock
-                        >
+                        <TextBlock Margin="2" FontSize="14">
+                            Activated Al Bhed Primers (must be enabled to translate text)
+                        </TextBlock>
                         <WrapPanel
                             Name="PanelAlBhed"
                             HorizontalAlignment="Center"

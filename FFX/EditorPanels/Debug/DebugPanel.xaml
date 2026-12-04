@@ -186,8 +186,9 @@
                     Margin="5"
                     TextWrapping="Wrap"
                     Visibility="Collapsed"
-                    >Unknown flags may crash your game or cause glitches. If you find out what a flag does, please include the Farplane version number when making a report.</TextBlock
                 >
+                    Unknown flags may crash your game or cause glitches. If you find out what a flag does, please include the Farplane version number when making a report.
+                </TextBlock>
             </StackPanel>
             <StackPanel Name="StackUnknown" Grid.Column="1" Visibility="Hidden">
                 <CheckBox

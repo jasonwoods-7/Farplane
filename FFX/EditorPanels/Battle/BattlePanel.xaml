@@ -18,8 +18,7 @@
                 Visibility="Collapsed"
             >
                 To use the Battle editor, please enter battle then click Refresh
-            </TextBlock
-            >
+            </TextBlock>
             <StackPanel Name="StackBattle">
                 <TabControl
                     Name="TabBattle"
@@ -227,8 +226,7 @@
                                 TextWrapping="Wrap"
                             >
                                 Most effects update immediately, some will only update when the character has a turn and some effect icons may not appear/disappear
-                            </TextBlock
-                            >
+                            </TextBlock>
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition />

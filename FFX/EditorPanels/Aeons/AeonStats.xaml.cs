@@ -19,50 +19,40 @@ public partial class AeonStats : UserControl
     int _characterIndex;
 
     // Default stats for aeons when unlocking them early (roughly matching normal obtain-time stats)
-    static readonly Dictionary<Character, AeonDefaults> _aeonDefaults =
-        new()
+    static readonly Dictionary<Character, AeonDefaults> _aeonDefaults = new()
+    {
         {
-            {
-                Character.Valefor,
-                new AeonDefaults("Valefor", 1030, 42, 26, 22, 30, 24, 14, 8, 12, 30, 20)
-            },
-            {
-                Character.Ifrit,
-                new AeonDefaults("Ifrit", 1440, 20, 31, 28, 24, 20, 11, 7, 8, 28, 20)
-            },
-            {
-                Character.Ixion,
-                new AeonDefaults("Ixion", 2080, 68, 28, 24, 32, 26, 16, 8, 14, 32, 20)
-            },
-            {
-                Character.Shiva,
-                new AeonDefaults("Shiva", 2560, 84, 26, 22, 34, 28, 18, 8, 16, 34, 20)
-            },
-            {
-                Character.Bahamut,
-                new AeonDefaults("Bahamut", 5200, 128, 40, 36, 38, 32, 20, 12, 18, 38, 20)
-            },
-            {
-                Character.Yojimbo,
-                new AeonDefaults("Yojimbo", 3400, 0, 36, 32, 22, 20, 18, 10, 16, 36, 20)
-            },
-            {
-                Character.Anima,
-                new AeonDefaults("Anima", 6800, 96, 48, 40, 46, 38, 18, 10, 14, 46, 20)
-            },
-            {
-                Character.Cindy,
-                new AeonDefaults("Cindy", 4800, 180, 30, 28, 40, 36, 16, 10, 14, 30, 20)
-            },
-            {
-                Character.Sandy,
-                new AeonDefaults("Sandy", 4500, 92, 44, 38, 32, 28, 20, 10, 18, 44, 20)
-            },
-            {
-                Character.Mindy,
-                new AeonDefaults("Mindy", 3200, 120, 38, 22, 36, 24, 28, 14, 24, 38, 20)
-            },
-        };
+            Character.Valefor,
+            new AeonDefaults("Valefor", 1030, 42, 26, 22, 30, 24, 14, 8, 12, 30, 20)
+        },
+        { Character.Ifrit, new AeonDefaults("Ifrit", 1440, 20, 31, 28, 24, 20, 11, 7, 8, 28, 20) },
+        { Character.Ixion, new AeonDefaults("Ixion", 2080, 68, 28, 24, 32, 26, 16, 8, 14, 32, 20) },
+        { Character.Shiva, new AeonDefaults("Shiva", 2560, 84, 26, 22, 34, 28, 18, 8, 16, 34, 20) },
+        {
+            Character.Bahamut,
+            new AeonDefaults("Bahamut", 5200, 128, 40, 36, 38, 32, 20, 12, 18, 38, 20)
+        },
+        {
+            Character.Yojimbo,
+            new AeonDefaults("Yojimbo", 3400, 0, 36, 32, 22, 20, 18, 10, 16, 36, 20)
+        },
+        {
+            Character.Anima,
+            new AeonDefaults("Anima", 6800, 96, 48, 40, 46, 38, 18, 10, 14, 46, 20)
+        },
+        {
+            Character.Cindy,
+            new AeonDefaults("Cindy", 4800, 180, 30, 28, 40, 36, 16, 10, 14, 30, 20)
+        },
+        {
+            Character.Sandy,
+            new AeonDefaults("Sandy", 4500, 92, 44, 38, 32, 28, 20, 10, 18, 44, 20)
+        },
+        {
+            Character.Mindy,
+            new AeonDefaults("Mindy", 3200, 120, 38, 22, 36, 24, 28, 14, 24, 38, 20)
+        },
+    };
 
     public AeonStats() => this.InitializeComponent();
 
@@ -126,7 +116,9 @@ public partial class AeonStats : UserControl
                 }
             }
 
-            var unlockName = isMagusSister ? "Magus Sisters (Cindy, Sandy, Mindy)" : character.ToString();
+            var unlockName = isMagusSister
+                ? "Magus Sisters (Cindy, Sandy, Mindy)"
+                : character.ToString();
             MessageBox.Show(
                 $"{unlockName} unlocked!\n\n"
                     + "The aeon should now be available in Yuna's Summon menu.",
@@ -219,8 +211,7 @@ public partial class AeonStats : UserControl
             false
         );
         GameMemory.Write(
-            baseOffset
-                + (int)Marshal.OffsetOf<PartyMember>(nameof(PartyMember.BaseMagicDefense)),
+            baseOffset + (int)Marshal.OffsetOf<PartyMember>(nameof(PartyMember.BaseMagicDefense)),
             defaults.MagDef,
             false
         );

@@ -17,8 +17,7 @@
         </Grid.RowDefinitions>
         <Label Grid.Row="0" Grid.ColumnSpan="2" HorizontalAlignment="Center">
             Left click an ability to search, right click to enter a command ID
-        </Label
-        >
+        </Label>
 
         <GroupBox Grid.Row="1" Grid.Column="0" Header="Commands">
             <Grid>
