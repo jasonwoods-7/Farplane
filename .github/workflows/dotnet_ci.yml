@@ -1,0 +1,65 @@
+name: .NET CI
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Semantic Release
+        uses: cycjimmy/semantic-release-action@v8
+        id: semantic
+        with:
+          dry_run: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set Build Version
+        id: version
+        run: |
+          if [ -z $SEM_VER ]
+          then
+            echo "num=1.0.0" >> $GITHUB_OUTPUT
+          else
+            echo "num="$SEM_VER >> $GITHUB_OUTPUT
+          fi
+        env:
+          SEM_VER: ${{ steps.semantic.outputs.new_release_version }}
+      - name: Restore dependencies
+        run: dotnet restore
+      - name: Build
+        run: dotnet build --no-restore -c Release -p:VersionPrefix=${{ steps.version.outputs.num }}
+      - name: Create Output Directory
+        run: mkdir -p output
+      - name: Install Zip
+        uses: montudor/action-zip@v1
+      - name: Zip Output
+        run: zip -r ../../../output/Farplane.${{ steps.version.outputs.num }}.zip .
+        working-directory: ./bin/Release/net472
+      - name: Upload zip
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: zip
+          path: output/*.zip
+          if-no-files-found: error
+          retention-days: 5
+      - name: Semantic Release Tag
+        uses: cycjimmy/semantic-release-action@v8
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
