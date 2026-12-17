@@ -43,6 +43,10 @@ jobs:
           SEM_VER: ${{ steps.semantic.outputs.new_release_version }}
       - name: Restore dependencies
         run: dotnet restore
+      - name: Run csharpier check
+        run: |
+          dotnet tool restore
+          dotnet csharpier check .
       - name: Build
         run: dotnet build --no-restore -c Release -p:VersionPrefix=${{ steps.version.outputs.num }}
       - name: Create Output Directory
