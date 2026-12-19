@@ -48,6 +48,14 @@
                             Unchecked="SettingUpdated"
                         />
                     </DockPanel>
+                    <DockPanel Margin="0,0,0,5">
+                        <CheckBox
+                            Name="AutoAttach"
+                            Checked="SettingUpdated"
+                            Content="Auto attach to running process"
+                            Unchecked="SettingUpdated"
+                        />
+                    </DockPanel>
                 </StackPanel>
             </GroupBox>
         </StackPanel>
