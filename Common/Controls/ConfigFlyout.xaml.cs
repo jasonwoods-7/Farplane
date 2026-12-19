@@ -31,6 +31,7 @@ public partial class ConfigFlyout : Flyout
         this.CheckNeverShowUnXWarning.IsChecked = Settings.Default.NeverShowUnXWarning;
         this.CheckCloseWithGame.IsChecked = Settings.Default.CloseWithGame;
         this.CheckShowAllProcesses.IsChecked = Settings.Default.ShowAllProcesses;
+        this.AutoAttach.IsChecked = Settings.Default.AutoAttach;
 
         this.canSetTheme = true;
     }
@@ -60,6 +61,7 @@ public partial class ConfigFlyout : Flyout
         Settings.Default.NeverShowUnXWarning = this.CheckNeverShowUnXWarning.IsChecked.Value;
         Settings.Default.CloseWithGame = this.CheckCloseWithGame.IsChecked.Value;
         Settings.Default.ShowAllProcesses = this.CheckShowAllProcesses.IsChecked.Value;
+        Settings.Default.AutoAttach = this.AutoAttach.IsChecked.Value;
         Settings.Default.AppAccent = (this.ComboAccent.SelectedItem as Accent).Name;
         Settings.Default.AppTheme = (this.ComboTheme.SelectedItem as AppTheme).Name;
         Settings.Default.Save();
