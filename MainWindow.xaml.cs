@@ -69,6 +69,11 @@ public partial class MainWindow : MetroWindow
 
     void TryAutoAttach()
     {
+        if (!Settings.Default.AutoAttach)
+        {
+            return;
+        }
+
         // Check for FFX first, then FFX-2
         var ffxProcess = Process
             .GetProcesses()
