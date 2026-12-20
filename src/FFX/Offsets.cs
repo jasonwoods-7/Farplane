@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-
 namespace Farplane.FFX;
 
 public static class Offsets

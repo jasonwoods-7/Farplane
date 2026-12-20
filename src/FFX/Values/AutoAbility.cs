@@ -1,5 +1,3 @@
-using System.Linq;
-
 namespace Farplane.FFX.Values;
 
 public class AutoAbility

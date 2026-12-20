@@ -1,5 +1,3 @@
-using System;
-using System.Threading;
 using System.Windows;
 using Farplane.FFX.Values;
 using Farplane.Memory;

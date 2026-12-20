@@ -1,6 +1,3 @@
-using System;
-using System.Linq;
-
 namespace Farplane.FFX2;
 
 public static class Cheats

@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-
 namespace Farplane.FFX2.Values;
 
 public static class Accessories
