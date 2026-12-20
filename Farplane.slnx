@@ -2,5 +2,5 @@
     <Folder Name="/Solution Items/">
         <File Path=".github/workflows/dotnet_ci.yml" />
     </Folder>
-    <Project Path="Farplane.csproj" />
+    <Project Path="src/Farplane.csproj" />
 </Solution>
