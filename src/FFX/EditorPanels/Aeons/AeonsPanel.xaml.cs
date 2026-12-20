@@ -1,6 +1,5 @@
 using System.Windows.Controls;
 using Farplane.FFX.Data;
-using Farplane.FFX.Values;
 using MahApps.Metro.Controls;
 
 namespace Farplane.FFX.EditorPanels.Aeons;

@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Farplane.Memory;
 
 namespace Farplane.FFX.Data;

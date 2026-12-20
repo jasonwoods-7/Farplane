@@ -1,10 +1,7 @@
-using System;
-using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using Farplane.Common;
 using Farplane.FFX.Data;
 using Farplane.FFX.Values;
 using Farplane.Memory;

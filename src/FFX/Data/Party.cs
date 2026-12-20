@@ -1,4 +1,3 @@
-using System;
 using System.Runtime.InteropServices;
 using Farplane.Common;
 using Farplane.FFX.Values;

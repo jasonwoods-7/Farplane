@@ -1,42 +1,22 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net472</TargetFramework>
     <OutputType>WinExe</OutputType>
     <PlatformTarget>x86</PlatformTarget>
     <UseWindowsForms>true</UseWindowsForms>
     <UseWPF>true</UseWPF>
-    <LangVersion>12</LangVersion>
     <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
     <ApplicationIcon>Resources\Farplane_Icon.ico</ApplicationIcon>
     <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Mods\FFX-AutoCamera.cs" />
-    <None Include="Mods\FFX-AutoCamera.cs">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <Compile Remove="Mods\FFX-BreakDamageLimit.cs" />
-    <None Include="Mods\FFX-BreakDamageLimit.cs">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <Compile Remove="Mods\FFX-BreakHPLimit.cs" />
-    <None Include="Mods\FFX-BreakHPLimit.cs">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <Compile Remove="Mods\FFX-HardBattle.cs" />
-    <None Include="Mods\FFX-HardBattle.cs">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <Compile Remove="Mods\FFX-SeymourInParty.cs" />
-    <None Include="Mods\FFX-SeymourInParty.cs">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <Compile Remove="Mods\FFX2-BreakHPLimit.cs" />
-    <None Include="Mods\FFX2-BreakHPLimit.cs">
+    <Compile Remove="Mods\*.cs" />
+    <None Include="Mods\*.cs">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <AppDesigner Include="Properties\" />
+    <Using Remove="System.Drawing" />
+    <Using Remove="System.Windows.Forms" />
   </ItemGroup>
 
   <ItemGroup>
@@ -67,11 +47,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Fasm.NET" Version="1.70.3.2" />
-    <PackageReference Include="MahApps.Metro" Version="1.6.5" />
-    <PackageReference Include="MemorySharp" Version="1.2.0" />
-    <PackageReference Include="System.Management" Version="11.0.1" />
-    <PackageReference Include="System.Resources.Extensions" Version="11.0.1" />
+    <PackageReference Include="Fasm.NET" />
+    <PackageReference Include="MahApps.Metro" />
+    <PackageReference Include="MemorySharp" />
+    <PackageReference Include="System.Management" />
+    <PackageReference Include="System.Resources.Extensions" />
   </ItemGroup>
 
   <Target Name="Husky" AfterTargets="Build;Restore" Condition="'$(HUSKY)' != 0" Inputs="..\.config\dotnet-tools.json" Outputs="..\.husky\_\install.stamp">
