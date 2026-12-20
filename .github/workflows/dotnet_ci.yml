@@ -56,8 +56,8 @@ jobs:
       - name: Install Zip
         uses: montudor/action-zip@v1
       - name: Zip Output
-        run: zip -r ../../../output/Farplane.${{ steps.version.outputs.num }}.zip .
-        working-directory: ./bin/Release/net472
+        run: zip -r ../../../../output/Farplane.${{ steps.version.outputs.num }}.zip .
+        working-directory: ./src/bin/Release/net472
       - name: Upload zip
         uses: actions/upload-artifact@v7.0.2
         with:
