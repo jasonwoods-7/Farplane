@@ -5,7 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="Fasm.NET" Version="1.70.3.2" />
-    <PackageVersion Include="MahApps.Metro" Version="1.6.5" />
+    <PackageVersion Include="MahApps.Metro" Version="3.0.0" />
     <PackageVersion Include="MemorySharp" Version="1.2.0" />
     <PackageVersion Include="System.Management" Version="11.0.1" />
     <PackageVersion Include="System.Resources.Extensions" Version="11.0.1" />
